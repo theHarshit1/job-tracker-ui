@@ -4,9 +4,10 @@ import './KanbanBoard.css';
 const KanbanBoard = ({ applications, onSelectApplication, onUpdateApplication }) => {
   const [draggedApp, setDraggedApp] = useState(null);
 
-  const statuses = ['applied', 'interview', 'offer', 'rejected'];
+  const statuses = ['applied', 'screening', 'interview', 'offer', 'rejected'];
   const statusLabels = {
     applied: 'Applied',
+    screening: 'Screening',
     interview: 'Interview',
     offer: 'Offer',
     rejected: 'Rejected',
@@ -24,16 +25,20 @@ const KanbanBoard = ({ applications, onSelectApplication, onUpdateApplication })
     e.preventDefault();
   };
 
-  const handleDrop = (newStatus) => {
+  const handleDrop = async (newStatus) => {
     if (draggedApp) {
-      onUpdateApplication({ ...draggedApp, status: newStatus });
-      setDraggedApp(null);
+      try {
+        await onUpdateApplication({ ...draggedApp, status: newStatus });
+      } finally {
+        setDraggedApp(null);
+      }
     }
   };
 
   const getStatusColor = (status) => {
     const colors = {
       applied: '#3b82f6',
+      screening: '#8b5cf6',
       interview: '#f59e0b',
       offer: '#10b981',
       rejected: '#ef4444',

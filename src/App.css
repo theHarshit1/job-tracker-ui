@@ -28,6 +28,16 @@ body {
   width: 100%;
 }
 
+.app-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
 /* Common button styles */
 button {
   font-family: inherit;
@@ -36,6 +46,12 @@ button {
   border-radius: 0.5rem;
   font-size: 0.95rem;
   transition: all 0.2s ease;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
 }
 
 .btn-primary {

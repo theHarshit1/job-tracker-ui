@@ -28,6 +28,16 @@
   margin-bottom: 2rem;
 }
 
+.add-application-form h3 {
+  color: #1f2937;
+  font-size: 1rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.add-application-form h3:first-child {
+  margin-top: 0;
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -58,6 +68,19 @@
 .add-application-form textarea {
   grid-column: 1 / -1;
   resize: vertical;
+}
+
+.checkbox-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #374151;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.checkbox-field input {
+  width: auto;
 }
 
 .form-actions {
